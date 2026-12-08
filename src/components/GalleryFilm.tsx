@@ -1,4 +1,4 @@
-import { ArrowDownRight, Play } from "lucide-react";
+import { ArrowDownRight, Play, Volume2 } from "lucide-react";
 import { useRef, useState } from "react";
 import cocktail from "@/assets/cocktail.webp";
 import poster from "@/assets/entre-dos-atmosphere-poster.webp";
@@ -74,7 +74,7 @@ const GalleryFilm = () => {
 							<button
 								type="button"
 								onClick={startVideo}
-								aria-label={text.play}
+								aria-label={`${text.play} · ${text.sound}`}
 								className="group absolute inset-0 flex w-full flex-col items-center justify-center overflow-hidden text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-white"
 							>
 								<img src={poster} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
@@ -83,6 +83,10 @@ const GalleryFilm = () => {
 									<Play className="ml-1 size-6 fill-current" aria-hidden="true" />
 								</span>
 								<span className="relative mt-4 font-mono-label text-[10px] tracking-[0.2em]">{text.play}</span>
+								<span className="relative mt-3 inline-flex items-center gap-2 rounded-full bg-black/60 px-3 py-1.5 font-body text-xs">
+									<Volume2 className="size-4" aria-hidden="true" />
+									{text.sound}
+								</span>
 								<span className="absolute bottom-4 left-4 font-serif-italic text-2xl">Entre Dos.</span>
 							</button>
 						)}

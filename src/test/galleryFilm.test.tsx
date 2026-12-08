@@ -17,12 +17,12 @@ describe("gallery film", () => {
 		const video = screen.getByLabelText("Vídeo de la vida en Entre Dos");
 
 		expect(video).not.toHaveAttribute("src");
-		fireEvent.click(screen.getByRole("button", { name: "Ver el vídeo" }));
+		fireEvent.click(screen.getByRole("button", { name: "Ver el vídeo · Con sonido" }));
 		expect(video).toHaveAttribute("src", film);
 		expect(play).toHaveBeenCalledTimes(1);
 		expect(video).toHaveAttribute("controls");
 		fireEvent.ended(video);
-		expect(screen.getByRole("button", { name: "Ver el vídeo" })).toBeInTheDocument();
+		expect(screen.getByRole("button", { name: "Ver el vídeo · Con sonido" })).toBeInTheDocument();
 	});
 
 	it("shows an error and lets the visitor retry when playback fails", async () => {
@@ -31,9 +31,9 @@ describe("gallery film", () => {
 			.mockResolvedValueOnce();
 		render(<LangProvider><GalleryFilm /></LangProvider>);
 
-		fireEvent.click(screen.getByRole("button", { name: "Ver el vídeo" }));
+		fireEvent.click(screen.getByRole("button", { name: "Ver el vídeo · Con sonido" }));
 		expect(await screen.findByRole("alert")).toHaveTextContent("No se ha podido reproducir");
-		fireEvent.click(screen.getByRole("button", { name: "Ver el vídeo" }));
+		fireEvent.click(screen.getByRole("button", { name: "Ver el vídeo · Con sonido" }));
 		expect(screen.queryByRole("alert")).not.toBeInTheDocument();
 		expect(play).toHaveBeenCalledTimes(2);
 	});
