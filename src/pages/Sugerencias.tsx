@@ -51,8 +51,9 @@ export default function Sugerencias() {
   };
 
   return (
-    <div className="discovery-page min-h-screen bg-background text-foreground">
+    <>
       <Navbar />
+      <div className="discovery-page min-h-screen bg-background text-foreground">
       <main>
         <header className="relative overflow-hidden pb-10 pt-28 md:pb-12 md:pt-32">
           <img src={monsteraLeaves} alt="" aria-hidden="true" className="pointer-events-none absolute -right-20 top-2 w-64 rotate-12 opacity-20 md:w-80" />
@@ -63,7 +64,7 @@ export default function Sugerencias() {
             <div className="mt-6 flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <p className="max-w-md text-base leading-relaxed text-muted-foreground">{text.intro}</p>
               <Button onClick={() => goTo(0)} className="w-fit gap-4 rounded-full px-6 font-mono-label text-[11px]">{text.start}<ArrowDown aria-hidden="true" /></Button>
-            </div>
+              </div>
           </div>
         </header>
 
@@ -129,5 +130,6 @@ export default function Sugerencias() {
       </main>
       <FooterSection />
     </div>
+    </>
   );
 }

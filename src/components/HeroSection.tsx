@@ -10,15 +10,13 @@ const HeroSection = () => {
 	const { mode } = useMode();
 	const { t } = useLang();
 	const isNight = mode === "night";
-	const dayRef = useRef<HTMLVideoElement>(null);
-	const nightRef = useRef<HTMLVideoElement>(null);
+	const videoRef = useRef<HTMLVideoElement>(null);
 
 	// Resume autoplay on iOS bfcache restore and tab return
 	useEffect(() => {
 		const resumeVideos = () => {
-			[dayRef.current, nightRef.current].forEach((v) => {
-				if (v && v.paused) v.play().catch(() => {});
-			});
+			const video = videoRef.current;
+			if (video && video.paused) video.play().catch(() => {});
 		};
 		const onPageShow = (e: PageTransitionEvent) => {
 			if (e.persisted) resumeVideos();
@@ -34,22 +32,14 @@ const HeroSection = () => {
 		};
 	}, []);
 
-	// Restart the incoming video from the beginning on mode switch
-	useEffect(() => {
-		const incoming = isNight ? nightRef.current : dayRef.current;
-		if (incoming) {
-			incoming.currentTime = 0;
-			incoming.play().catch(() => {});
-		}
-	}, [isNight]);
-
 	return (
 		<section
 			id="hero"
 			className="relative h-screen flex items-center justify-center overflow-hidden bg-background"
 		>
 			<video
-				ref={dayRef}
+				key={mode}
+				ref={videoRef}
 				autoPlay
 				muted
 				loop
@@ -57,23 +47,9 @@ const HeroSection = () => {
 				preload="metadata"
 				disablePictureInPicture
 				x-webkit-airplay="deny"
-				className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[1200ms] ease-out ${isNight ? "opacity-0" : "opacity-100"}`}
+				className="absolute inset-0 w-full h-full object-cover"
 			>
-				<source src={dayVideo} type="video/mp4" />
-			</video>
-			{/* Night video */}
-			<video
-				ref={nightRef}
-				autoPlay
-				muted
-				loop
-				playsInline
-				preload="metadata"
-				disablePictureInPicture
-				x-webkit-airplay="deny"
-				className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[1200ms] ease-out ${isNight ? "opacity-100" : "opacity-0"}`}
-			>
-				<source src={nightVideo} type="video/mp4" />
+				<source src={isNight ? nightVideo : dayVideo} type="video/mp4" />
 			</video>
 			<div
 				className={`absolute inset-0 transition-colors duration-700 ${isNight ? "bg-black/65" : "bg-black/40"}`}
