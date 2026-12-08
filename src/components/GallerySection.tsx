@@ -21,6 +21,7 @@ import nightAtmosphere from "@/assets/night-atmosphere.jpg";
 import nightAtmosphere2 from "@/assets/night-atmosphere-2.jpg";
 import nightAtmosphere3 from "@/assets/night-atmosphere-3.jpg";
 import wine from "@/assets/wine.webp";
+import GalleryFilm from "@/components/GalleryFilm";
 import { useLang } from "@/contexts/LangContext";
 import { useMode } from "@/contexts/ModeContext";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
@@ -129,6 +130,8 @@ const GallerySection = () => {
 						)}
 					</h2>
 				</div>
+
+				<GalleryFilm />
 
 				<div
 					ref={gridRef}
