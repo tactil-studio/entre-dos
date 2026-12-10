@@ -1,12 +1,12 @@
-import foodHam from "@/assets/food-ham.webp";
+import entrance from "@/assets/entre-dos-entrance.webp";
+import espressoCocktail from "@/assets/entre-dos-espresso-cocktail.webp";
 import monsteraGreen from "@/assets/monstera-leaves.webp";
 import nightFlowers from "@/assets/Night Flowers.svg";
-import wine from "@/assets/wine.webp";
 import { useLang } from "@/contexts/LangContext";
 import { useMode } from "@/contexts/ModeContext";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
-const images = { day: foodHam, night: wine };
+const images = { day: entrance, night: espressoCocktail };
 
 const AboutSection = () => {
 	const { mode } = useMode();
@@ -92,7 +92,7 @@ const AboutSection = () => {
 								src={img}
 								alt={c.alt}
 								loading="lazy"
-								className="w-full aspect-[3/4] object-cover animate-fade-in group-hover:scale-105 transition-transform duration-700"
+								className={`w-full aspect-[3/4] object-cover animate-fade-in group-hover:scale-105 transition-transform duration-700 ${mode === "day" ? "object-top" : ""}`}
 							/>
 							{/* Thin inset frame */}
 							<div className="absolute inset-4 border border-white/20 pointer-events-none" />
