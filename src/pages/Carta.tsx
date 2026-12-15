@@ -5,6 +5,7 @@ import floral from "@/assets/floral-day.webp";
 import FooterSection from "@/components/FooterSection";
 import DiscoveryInvitation from "@/components/DiscoveryInvitation";
 import MenuRenderer from "@/components/MenuRenderer";
+import MenuCategoryNavigation from "@/components/MenuCategoryNavigation";
 import Navbar from "@/components/Navbar";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useLang } from "@/contexts/LangContext";
@@ -180,6 +181,7 @@ const Carta = () => {
 					<h1 className="text-5xl md:text-6xl lg:text-7xl font-heading text-foreground">
 						{config.title} <span className="italic">{config.titleItalic}</span>
 					</h1>
+					<MenuCategoryNavigation lang={lang} active="carta" />
 
 					{/* Language switcher */}
 					<div

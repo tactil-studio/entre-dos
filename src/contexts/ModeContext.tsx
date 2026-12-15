@@ -32,9 +32,10 @@ export const ModeProvider = ({ children }: { children: ReactNode }) => {
 
 	useEffect(() => {
 		const root = document.documentElement;
-		// Carta and Contacto are always day mode; don't apply dark class
+		// Menu and contact pages are always day mode.
 		if (
 			window.location.pathname.startsWith("/carta") ||
+			window.location.pathname.startsWith("/menu-grupos") ||
 			window.location.pathname.startsWith("/contacto")
 		) {
 			root.classList.remove("dark");

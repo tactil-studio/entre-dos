@@ -1,21 +1,28 @@
-import { Globe, Instagram, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Globe, Instagram, Menu, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import logo from "@/assets/logo-entre2.svg";
 import DayNightToggle from "@/components/DayNightToggle";
 import TikTokIcon from "@/components/icons/TikTokIcon";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { useLang } from "@/contexts/LangContext";
+import { menuNavigation, menuUrl } from "@/lib/groupMenu";
+import { resolveLang } from "@/lib/menuData";
 
 const Navbar = () => {
 	const { lang, setLang, t } = useLang();
 	const [open, setOpen] = useState(false);
+	const [menuOpen, setMenuOpen] = useState(false);
 	const [scrolled, setScrolled] = useState(false);
 	const location = useLocation();
 	const navigate = useNavigate();
 	const isHome = location.pathname === "/";
 	const showToggle = location.pathname === "/";
-	const menuPage = location.pathname.match(/^\/(carta|sugerencias)(?:\/(es|en|ca|fr))?\/?$/);
-	const menuPath = lang === "en" ? "/carta/en" : "/carta";
+	const menuPage = location.pathname.match(/^\/(carta|sugerencias|menu-grupos)(?:\/(es|en|ca|fr))?\/?$/);
+	const menuLang = resolveLang(menuPage ? (menuPage[2] ?? "es") : lang);
+	const labels = menuNavigation[menuLang];
+	const menuPath = menuUrl("carta", menuLang);
+	const groupPath = menuUrl("menu-grupos", menuLang);
 	const switchLanguage = () => {
 		const next = lang === "es" ? "en" : "es";
 		setLang(next);
@@ -79,7 +86,7 @@ const Navbar = () => {
 					</Link>
 				</div>
 
-				<ul className="hidden md:flex items-center justify-center gap-8">
+				<ul className="hidden md:flex items-center justify-center gap-4 lg:gap-8">
 					<li>
 						<Link to="/" onClick={handleHomeClick} className={navLinkClass}>
 							{t.nav.home}
@@ -94,9 +101,23 @@ const Navbar = () => {
 						</button>
 					</li>
 					<li>
-						<Link to={menuPath} className={navLinkClass}>
-							{t.nav.menu}
-						</Link>
+						<DropdownMenu>
+							<DropdownMenuTrigger className={`${navLinkClass} inline-flex items-center gap-1`}>
+								{labels.title} <ChevronDown size={14} aria-hidden="true" />
+							</DropdownMenuTrigger>
+							<DropdownMenuContent align="center" sideOffset={14} className="min-w-56 rounded-2xl border border-foreground/15 bg-background/95 p-2 text-foreground shadow-xl backdrop-blur-md">
+								<DropdownMenuItem asChild className="rounded-xl px-4 py-3 focus:bg-foreground/10 focus:text-foreground">
+									<Link to={menuPath} className="cursor-pointer font-body">
+										{labels.carta} <ArrowUpRight size={14} className="ml-auto opacity-50" aria-hidden="true" />
+									</Link>
+								</DropdownMenuItem>
+								<DropdownMenuItem asChild className="rounded-xl px-4 py-3 focus:bg-foreground/10 focus:text-foreground">
+									<Link to={groupPath} className="cursor-pointer font-body">
+										{labels.groups} <ArrowUpRight size={14} className="ml-auto opacity-50" aria-hidden="true" />
+									</Link>
+								</DropdownMenuItem>
+							</DropdownMenuContent>
+						</DropdownMenu>
 					</li>
 					<li>
 						<Link to="/contacto" className={navLinkClass}>
@@ -166,13 +187,20 @@ const Navbar = () => {
 							</button>
 						</li>
 						<li>
-							<Link
-								to={menuPath}
-								onClick={() => setOpen(false)}
-								className="text-foreground/60 hover:text-foreground text-xs font-body tracking-[0.2em] uppercase"
+							<button
+								type="button"
+								aria-expanded={menuOpen}
+								onClick={() => setMenuOpen(!menuOpen)}
+								className="inline-flex items-center gap-1 text-foreground/60 hover:text-foreground text-xs font-body tracking-[0.2em] uppercase"
 							>
-								{t.nav.menu}
-							</Link>
+								{labels.title} <ChevronDown size={14} aria-hidden="true" />
+							</button>
+							{menuOpen && (
+								<ul className="flex flex-col gap-4 mt-4 pl-4 border-l border-foreground/20">
+									<li><Link to={menuPath} onClick={() => setOpen(false)} className="text-foreground/70 hover:text-foreground text-sm font-body">{labels.carta}</Link></li>
+									<li><Link to={groupPath} onClick={() => setOpen(false)} className="text-foreground/70 hover:text-foreground text-sm font-body">{labels.groups}</Link></li>
+								</ul>
+							)}
 						</li>
 						<li>
 							<Link

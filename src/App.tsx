@@ -9,6 +9,7 @@ import ScrollToTop from "./components/ScrollToTop.tsx";
 import Carta from "./pages/Carta.tsx";
 import Contacto from "./pages/Contacto.tsx";
 import Index from "./pages/Index.tsx";
+import MenuGrupos from "./pages/MenuGrupos.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import QRLanguage from "./pages/QRLanguage.tsx";
 import Sugerencias from "./pages/Sugerencias.tsx";
@@ -29,6 +30,8 @@ const App = () => (
 							<Route path="/qr" element={<QRLanguage />} />
 							<Route path="/carta" element={<Carta />} />
 							<Route path="/carta/:lang" element={<Carta />} />
+							<Route path="/menu-grupos" element={<MenuGrupos />} />
+							<Route path="/menu-grupos/:lang" element={<MenuGrupos />} />
 							<Route path="/sugerencias" element={<Sugerencias />} />
 							<Route path="/sugerencias/:lang" element={<Sugerencias />} />
 							<Route path="/contacto" element={<Contacto />} />

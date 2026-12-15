@@ -6,6 +6,7 @@ export const translations = {
 			home: "Inicio",
 			about: "Nosotros",
 			menu: "Carta",
+			groups: "Grupos",
 			gallery: "Galería",
 			contact: "Contacto",
 		},
@@ -91,6 +92,39 @@ export const translations = {
 				"Noche en Entre Dos",
 				"Ambiente Entre Dos",
 			],
+		},
+		groupMenu: {
+			eyebrow: "Entre Dos · Barcelona",
+			title: "Cenas de",
+			titleItalic: "grupo",
+			menuTitle: "Menú para grupos",
+			choiceNote: "Elige un entrante, un plato principal y un postre.",
+			courses: [
+				{
+					title: "Para empezar",
+					items: [
+						"Canelones de setas con salsa de foie",
+						"Ensalada de queso de cabra, granada y frutos secos",
+						"Tataki de atún con wasabi",
+					],
+				},
+				{
+					title: "Plato principal",
+					items: [
+						"Solomillo de ternera con salsa de champiñones",
+						"Bacalao a la plancha con salsa de naranja",
+						"Risotto de setas",
+					],
+				},
+				{
+					title: "Postre a elegir",
+					items: ["Brownie de chocolate", "Tarta de queso", "Variedad de helados"],
+				},
+			],
+			perPerson: "por persona",
+			menuOnly: "Menú",
+			menuWithDrink: "Menú con refresco, vino o cerveza",
+			backToMenu: "Ver la carta",
 		},
 		menuDia: {
 			eyebrow: "Solo entre semana",
@@ -204,6 +238,7 @@ export const translations = {
 			home: "Home",
 			about: "About",
 			menu: "Menu",
+			groups: "Groups",
 			gallery: "Gallery",
 			contact: "Contact",
 		},
@@ -289,6 +324,39 @@ export const translations = {
 				"Nights at Entre Dos",
 				"Entre Dos vibes",
 			],
+		},
+		groupMenu: {
+			eyebrow: "Entre Dos · Barcelona",
+			title: "Dinner",
+			titleItalic: "together",
+			menuTitle: "Group dinner menu",
+			choiceNote: "Choose one starter, one main course and one dessert.",
+			courses: [
+				{
+					title: "To start",
+					items: [
+						"Mushroom cannelloni with foie gras sauce",
+						"Goat cheese salad with pomegranate and nuts",
+						"Tuna tataki with wasabi",
+					],
+				},
+				{
+					title: "Main course",
+					items: [
+						"Beef tenderloin with mushroom sauce",
+						"Grilled cod with orange sauce",
+						"Mushroom risotto",
+					],
+				},
+				{
+					title: "Dessert of your choice",
+					items: ["Chocolate brownie", "Cheesecake", "Selection of ice creams"],
+				},
+			],
+			perPerson: "per person",
+			menuOnly: "Menu",
+			menuWithDrink: "Menu with a soft drink, wine or beer",
+			backToMenu: "View the menu",
 		},
 		menuDia: {
 			eyebrow: "Weekdays only",

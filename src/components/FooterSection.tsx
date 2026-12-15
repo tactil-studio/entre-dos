@@ -1,11 +1,16 @@
 import { Instagram, Mail, MapPin, Phone } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import logo from "@/assets/logo-entre2.svg";
 import TikTokIcon from "@/components/icons/TikTokIcon";
 import { useLang } from "@/contexts/LangContext";
+import { menuNavigation, menuUrl } from "@/lib/groupMenu";
+import { resolveLang } from "@/lib/menuData";
 
 const FooterSection = () => {
 	const { t, lang } = useLang();
+	const { pathname } = useLocation();
+	const menuPage = pathname.match(/^\/(?:carta|sugerencias|menu-grupos)(?:\/(es|en|ca|fr))?\/?$/);
+	const menuLang = resolveLang(menuPage ? (menuPage[1] ?? "es") : lang);
 	const tf = t.footer;
 	const bgColor = "hsl(0 0% 6%)";
 
@@ -52,10 +57,18 @@ const FooterSection = () => {
 							</li>
 							<li>
 								<Link
-									to={lang === "en" ? "/carta/en" : "/carta"}
+									to={menuUrl("carta", menuLang)}
 									className="text-background/80 hover:text-background transition-colors text-sm font-body"
 								>
 									{tf.navMenu}
+								</Link>
+							</li>
+							<li>
+								<Link
+									to={menuUrl("menu-grupos", menuLang)}
+									className="text-background/80 hover:text-background transition-colors text-sm font-body"
+								>
+									{menuNavigation[menuLang].groups}
 								</Link>
 							</li>
 							<li>

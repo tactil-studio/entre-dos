@@ -1,3 +1,7 @@
+import beefTomatoBread from "@/assets/beef-tomato-bread.webp";
+import miniVeggieBurgers from "@/assets/mini-veggie-burgers.webp";
+import strawberryCheesecake from "@/assets/strawberry-cheesecake.webp";
+
 export type LangCode = "es" | "en" | "ca" | "fr";
 
 export interface MenuItem {
@@ -541,13 +545,13 @@ const cartaDishImages = [
 		"/menus/dishes/ensalada-chef.webp",
 		"/menus/dishes/wok-verduras.webp",
 		"/menus/dishes/alcachofa.webp",
-		undefined,
+		miniVeggieBurgers,
 	],
 	[
 		"/menus/dishes/albondigas.webp",
 		"/menus/dishes/brochetas.webp",
 		"/menus/dishes/pollo-marinado.webp",
-		undefined,
+		beefTomatoBread,
 		"/menus/dishes/bikini.webp",
 	],
 	[
@@ -557,6 +561,7 @@ const cartaDishImages = [
 		undefined,
 		undefined,
 	],
+	[undefined, strawberryCheesecake],
 ];
 
 const cartaPairDishImages = [
