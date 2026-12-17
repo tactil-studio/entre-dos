@@ -19,7 +19,7 @@ const photos = [s1, s2, s3, s4, s5, room6222, room6228, room6230].map((p) => p.u
 const COPY = {
 	es: {
 		title: "Sala Privada para grupos en Barcelona | Entre Dos",
-		desc: "Sala privada en la planta baja de Entre Dos, Barcelona: cumpleaños, cenas de empresa y eventos. Menú de grupo 35€ por persona.",
+		desc: "Sala privada en la planta baja de Entre Dos, Barcelona: cumpleaños, cenas de empresa y eventos. Menú de grupo 25€ por persona; 35€ con bebida incluida (vino o cerveza).",
 		floor: "−1 · Planta baja",
 		h1: "Sala privada",
 		tag: "Abajo, solo para vosotros.",
@@ -35,12 +35,13 @@ const COPY = {
 		main: "Plato principal",
 		dessert: "Postre a elegir",
 		perPerson: "por persona",
+		withDrink: "Con bebida incluida (vino o cerveza)",
 		download: "Descargar menú (PDF)",
 		contact: "¿Organizamos algo?",
 	},
 	en: {
 		title: "Private Room for groups in Barcelona | Entre Dos",
-		desc: "Private room downstairs at Entre Dos, Barcelona: birthdays, company dinners and events. Group menu €35 per person.",
+		desc: "Private room downstairs at Entre Dos, Barcelona: birthdays, company dinners and events. Group menu €25 per person; €35 with a drink included (wine or beer).",
 		floor: "−1 · Downstairs",
 		h1: "Private room",
 		tag: "Downstairs, just for you.",
@@ -56,6 +57,7 @@ const COPY = {
 		main: "Main course",
 		dessert: "Dessert of choice",
 		perPerson: "per person",
+		withDrink: "With a drink included (wine or beer)",
 		download: "Download menu (PDF)",
 		contact: "Shall we plan something?",
 	},
@@ -178,8 +180,13 @@ const SalaPrivada = () => {
 							))}
 						</div>
 					))}
-					<p className="font-heading text-6xl">35€</p>
+					<p className="font-heading text-6xl">25€</p>
 					<p className="font-mono-label text-xs tracking-[0.3em] uppercase opacity-70">{c.perPerson}</p>
+					<div className="mt-6 border-t border-border pt-6">
+						<p className="font-heading text-4xl">35€</p>
+						<p className="font-mono-label text-xs tracking-[0.3em] uppercase opacity-70">{c.perPerson}</p>
+						<p className="mt-2 text-sm text-foreground/75">{c.withDrink}</p>
+					</div>
 					<a href={menuPdf.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 mt-8 border border-foreground/30 rounded-full px-6 py-3 font-mono-label text-xs uppercase tracking-[0.2em] hover:bg-foreground hover:text-background transition-colors">
 						<Download size={14} /> {c.download}
 					</a>
