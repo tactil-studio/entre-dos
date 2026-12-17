@@ -8,9 +8,13 @@ import s2 from "@/assets/sala/sala-2.jpg.asset.json";
 import s3 from "@/assets/sala/sala-3.jpg.asset.json";
 import s4 from "@/assets/sala/sala-4.jpg.asset.json";
 import s5 from "@/assets/sala/sala-5.jpg.asset.json";
+import roomHero from "@/assets/sala/room-1467.jpeg.asset.json";
+import room6222 from "@/assets/sala/room-6222.jpeg.asset.json";
+import room6228 from "@/assets/sala/room-6228.jpeg.asset.json";
+import room6230 from "@/assets/sala/room-6230.jpeg.asset.json";
 import { useLang } from "@/contexts/LangContext";
 
-const photos = [s1, s2, s3, s4, s5].map((p) => p.url);
+const photos = [s1, s2, s3, s4, s5, room6222, room6228, room6230].map((p) => p.url);
 
 const COPY = {
 	es: {
@@ -115,7 +119,7 @@ const SalaPrivada = () => {
 
 			<section className="relative h-[85vh] min-h-[520px] overflow-hidden">
 				<img
-					src={photos[0]}
+					src={roomHero.url}
 					alt={c.h1}
 					className="absolute inset-0 w-full h-full object-cover animate-room-zoom"
 					style={{ transform: `translateY(${scrollY * 0.3}px)` }}
@@ -151,9 +155,9 @@ const SalaPrivada = () => {
 			<section className="max-w-7xl mx-auto px-6 pb-16">
 				<h2 className="font-heading text-4xl md:text-5xl mb-8">{c.gallery}</h2>
 				<div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-					{photos.slice(1).map((src, i) => (
-						<div key={src} className={`overflow-hidden rounded-[1.5rem] ${i === 0 ? "col-span-2 row-span-2 rounded-tl-[5rem]" : ""}`}>
-							<img src={src} alt={`${c.h1} ${i + 2}`} loading="lazy" className="w-full h-full object-cover aspect-square hover:scale-105 transition-transform duration-700" />
+					{photos.map((src, i) => (
+						<div key={src} className={`overflow-hidden rounded-[1.5rem] ${i === 0 ? "md:col-span-2 md:row-span-2 md:rounded-tl-[5rem]" : i === photos.length - 1 ? "md:col-span-2" : ""}`}>
+							<img src={src} alt={`${c.h1} ${i + 1}`} loading="lazy" className={`w-full h-full object-cover aspect-square ${i === photos.length - 1 ? "md:aspect-[2/1]" : ""} hover:scale-105 transition-transform duration-700`} />
 						</div>
 					))}
 				</div>
