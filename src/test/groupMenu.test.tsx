@@ -14,11 +14,11 @@ afterEach(() => {
 
 describe("group menu", () => {
 	it.each([
-		["es", "Para empezar", "Canelones de setas con salsa de foie", "Menú con refresco, vino o cerveza", "Elige un entrante, un plato principal y un postre."],
-		["en", "To start", "Mushroom cannelloni with foie gras sauce", "Menu with a soft drink, wine or beer", "Choose one starter, one main course and one dessert."],
-		["ca", "Per començar", "Canelons de bolets amb salsa de foie", "Menú amb refresc, vi o cervesa", "Tria un entrant, un plat principal i unes postres."],
-		["fr", "Pour commencer", "Cannellonis aux champignons et sauce au foie gras", "Menu avec soda, vin ou bière", "Choisissez une entrée, un plat principal et un dessert."],
-	])("shows the group menu in %s and keeps the selected language in links", (lang, heading, dish, drink, choice) => {
+		["es", "Menú para grupos", "Para empezar", "Canelones de setas con salsa de foie", "Menú con refresco, vino o cerveza", "Elige un entrante, un plato principal y un postre."],
+		["en", "Group menu", "To start", "Mushroom cannelloni with foie gras sauce", "Menu with a soft drink, wine or beer", "Choose one starter, one main course and one dessert."],
+		["ca", "Menú per a grups", "Per començar", "Canelons de bolets amb salsa de foie", "Menú amb refresc, vi o cervesa", "Tria un entrant, un plat principal i unes postres."],
+		["fr", "Menu de groupe", "Pour commencer", "Cannellonis aux champignons et sauce au foie gras", "Menu avec soda, vin ou bière", "Choisissez une entrée, un plat principal et un dessert."],
+	])("shows the group menu in %s and keeps the selected language in links", (lang, title, heading, dish, drink, choice) => {
 		render(
 			<LangProvider>
 				<ModeProvider>
@@ -29,6 +29,7 @@ describe("group menu", () => {
 			</LangProvider>,
 		);
 		const main = within(screen.getByRole("main"));
+		expect(main.getByRole("heading", { name: title, level: 1 })).toBeInTheDocument();
 		expect(main.getByRole("heading", { name: heading })).toBeInTheDocument();
 		expect(main.getByText(dish)).toBeInTheDocument();
 		expect(main.getByText("25€")).toBeInTheDocument();

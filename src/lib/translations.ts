@@ -95,8 +95,8 @@ export const translations = {
 		},
 		groupMenu: {
 			eyebrow: "Entre Dos · Barcelona",
-			title: "Cenas de",
-			titleItalic: "grupo",
+			title: "Menú para",
+			titleItalic: "grupos",
 			menuTitle: "Menú para grupos",
 			choiceNote: "Elige un entrante, un plato principal y un postre.",
 			courses: [
@@ -325,9 +325,9 @@ export const translations = {
 		},
 		groupMenu: {
 			eyebrow: "Entre Dos · Barcelona",
-			title: "Dinner",
-			titleItalic: "together",
-			menuTitle: "Group dinner menu",
+			title: "Group",
+			titleItalic: "menu",
+			menuTitle: "Group menu",
 			choiceNote: "Choose one starter, one main course and one dessert.",
 			courses: [
 				{
