@@ -67,18 +67,8 @@ const MenuGrupos = () => {
 					</div>
 
 					<div className="w-16 h-px bg-[#2D5016]/30 mx-auto mt-10 mb-6" />
-					<div className="grid gap-8 sm:grid-cols-2">
-						<div>
-							<p className="font-body text-sm mb-3">{menu.menuOnly}</p>
-							<p className="font-heading text-5xl">25€</p>
-							<p className="font-mono-label text-xs uppercase tracking-[0.18em] mt-2">{menu.perPerson}</p>
-						</div>
-						<div>
-							<p className="font-body text-sm mb-3">{menu.menuWithDrink}</p>
-							<p className="font-heading text-5xl">35€</p>
-							<p className="font-mono-label text-xs uppercase tracking-[0.18em] mt-2">{menu.perPerson}</p>
-						</div>
-					</div>
+					<p className="font-heading text-5xl">25€</p>
+					<p className="font-mono-label text-xs uppercase tracking-[0.18em] mt-2">{menu.perPerson}</p>
 				</article>
 
 				<div className="flex flex-wrap justify-center gap-4 mt-10">

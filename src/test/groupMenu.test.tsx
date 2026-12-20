@@ -32,8 +32,8 @@ describe("group menu", () => {
 		expect(main.getByRole("heading", { name: heading })).toBeInTheDocument();
 		expect(main.getByText(dish)).toBeInTheDocument();
 		expect(main.getByText("25€")).toBeInTheDocument();
-		expect(main.getByText("35€")).toBeInTheDocument();
-		expect(main.getByText(drink)).toBeInTheDocument();
+		expect(main.queryByText("35€")).not.toBeInTheDocument();
+		expect(main.queryByText(drink)).not.toBeInTheDocument();
 		expect(main.getByText(choice)).toBeInTheDocument();
 		expect(main.queryByRole("link", { name: /consultar para grupos/i })).not.toBeInTheDocument();
 		expect(within(main.getByRole("navigation")).getAllByRole("link")[0]).toHaveAttribute(

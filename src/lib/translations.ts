@@ -122,8 +122,6 @@ export const translations = {
 				},
 			],
 			perPerson: "por persona",
-			menuOnly: "Menú",
-			menuWithDrink: "Menú con refresco, vino o cerveza",
 			backToMenu: "Ver la carta",
 		},
 		menuDia: {
@@ -354,8 +352,6 @@ export const translations = {
 				},
 			],
 			perPerson: "per person",
-			menuOnly: "Menu",
-			menuWithDrink: "Menu with a soft drink, wine or beer",
 			backToMenu: "View the menu",
 		},
 		menuDia: {

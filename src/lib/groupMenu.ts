@@ -26,8 +26,6 @@ export const groupMenus = {
 			{ title: "Postres a escollir", items: ["Brownie de xocolata", "Pastís de formatge", "Varietat de gelats"] },
 		],
 		perPerson: "per persona",
-		menuOnly: "Menú",
-		menuWithDrink: "Menú amb refresc, vi o cervesa",
 		backToMenu: "Veure la carta",
 	},
 	fr: {
@@ -42,8 +40,6 @@ export const groupMenus = {
 			{ title: "Dessert au choix", items: ["Brownie au chocolat", "Gâteau au fromage", "Assortiment de glaces"] },
 		],
 		perPerson: "par personne",
-		menuOnly: "Menu",
-		menuWithDrink: "Menu avec soda, vin ou bière",
 		backToMenu: "Voir la carte",
 	},
 } satisfies Record<LangCode, {
@@ -54,7 +50,5 @@ export const groupMenus = {
 	choiceNote: string;
 	courses: readonly { title: string; items: readonly string[] }[];
 	perPerson: string;
-	menuOnly: string;
-	menuWithDrink: string;
 	backToMenu: string;
 }>;
